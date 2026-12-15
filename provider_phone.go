@@ -1,5 +1,7 @@
 package faker
 
+import "strings"
+
 // Provenance: E.164 phone formats translated from fakerphp/faker v1.24.1
 // (src/Faker/Provider/PhoneNumber.php), MIT License.
 var baseE164Formats = []string{
@@ -192,90 +194,43 @@ func (g *Generator) ServiceNumber() string {
 //
 // PHP equivalent: Faker\Provider\fr_FR\PhoneNumber::phoneNumber06.
 func (g *Generator) PhoneNumber06() string {
-	return g.frPhoneNumber06("")
+	return strings.ReplaceAll(g.PhoneNumber06WithSeparator(), " ", "")
 }
 
 // PhoneNumber06WithSeparator returns a synthetic French 06 mobile number with space separators (fr_FR).
 //
 // PHP equivalent: Faker\Provider\fr_FR\PhoneNumber::phoneNumber06WithSeparator.
 func (g *Generator) PhoneNumber06WithSeparator() string {
-	return g.frPhoneNumber06(" ")
+	out, _ := g.Regexify(`([0-24-8]\d|3[0-8]|9[589])( \d{2}){3}`)
+	return out
 }
 
 // PhoneNumber07 returns a synthetic French 07 mobile number without separator (fr_FR).
 //
 // PHP equivalent: Faker\Provider\fr_FR\PhoneNumber::phoneNumber07.
 func (g *Generator) PhoneNumber07() string {
-	return g.frPhoneNumber07("")
+	return strings.ReplaceAll(g.PhoneNumber07WithSeparator(), " ", "")
 }
 
 // PhoneNumber07WithSeparator returns a synthetic French 07 mobile number with space separators (fr_FR).
 //
 // PHP equivalent: Faker\Provider\fr_FR\PhoneNumber::phoneNumber07WithSeparator.
 func (g *Generator) PhoneNumber07WithSeparator() string {
-	return g.frPhoneNumber07(" ")
+	out, _ := g.Regexify(`([3-8]\d)( \d{2}){3}`)
+	return out
 }
 
 // PhoneNumber08 returns a synthetic French 08 service number without separator (fr_FR).
 //
 // PHP equivalent: Faker\Provider\fr_FR\PhoneNumber::phoneNumber08.
 func (g *Generator) PhoneNumber08() string {
-	return g.frPhoneNumber08("")
+	return strings.ReplaceAll(g.PhoneNumber08WithSeparator(), " ", "")
 }
 
 // PhoneNumber08WithSeparator returns a synthetic French 08 service number with space separators (fr_FR).
 //
 // PHP equivalent: Faker\Provider\fr_FR\PhoneNumber::phoneNumber08WithSeparator.
 func (g *Generator) PhoneNumber08WithSeparator() string {
-	return g.frPhoneNumber08(" ")
-}
-
-func (g *Generator) frPhoneNumber06(sep string) string {
-	prefixes := []string{
-		"01", "02", "03", "04", "05", "06", "07", "08", "09", "10",
-		"11", "12", "13", "14", "15", "16", "17", "18", "19", "20",
-		"21", "22", "23", "24", "25", "26", "27", "28", "29", "30",
-		"31", "32", "33", "34", "35", "36", "37", "38", "39", "40",
-		"41", "42", "43", "44", "45", "46", "47", "48", "49", "50",
-		"51", "52", "53", "54", "55", "56", "57", "58", "59", "60",
-		"61", "62", "63", "64", "65", "66", "67", "68", "69", "70",
-		"71", "72", "73", "74", "75", "76", "77", "78", "79", "80",
-		"81", "82", "83", "84", "85", "86", "87", "88", "89", "95",
-		"98", "99",
-	}
-	return g.numerifyUnchecked(g.pickString(prefixes) + sep + "##" + sep + "##" + sep + "##")
-}
-
-func (g *Generator) frPhoneNumber07(sep string) string {
-	prefixes := []string{
-		"30", "31", "32", "33", "34", "35", "36", "37", "38", "39",
-		"40", "41", "42", "43", "44", "45", "46", "47", "48", "49",
-		"50", "51", "52", "53", "54", "55", "56", "57", "58", "59",
-		"60", "61", "62", "63", "64", "65", "66", "67", "68", "69",
-		"70", "71", "72", "73", "74", "75", "76", "77", "78", "79",
-		"80", "81", "82", "83", "84", "85", "86", "87", "88", "89",
-	}
-	return g.numerifyUnchecked(g.pickString(prefixes) + sep + "##" + sep + "##" + sep + "##")
-}
-
-func (g *Generator) frPhoneNumber08(sep string) string {
-	regexes := []string{
-		`0[0-5]` + sep + `\d{2}` + sep + `\d{2}` + sep + `\d{2}`,
-		`06` + sep + `[0-7]\d` + sep + `\d{2}` + sep + `\d{2}`,
-		`06` + sep + `8[0-8]` + sep + `\d{2}` + sep + `\d{2}`,
-		`0[7-9]` + sep + `\d{2}` + sep + `\d{2}` + sep + `\d{2}`,
-		`1[0-1]` + sep + `\d{2}` + sep + `\d{2}` + sep + `\d{2}`,
-		`1[2-9]` + sep + `\d{2}` + sep + `\d{2}` + sep + `\d{2}`,
-		`2[0-1]` + sep + `\d{2}` + sep + `\d{2}` + sep + `\d{2}`,
-		`2[5-6]` + sep + `\d{2}` + sep + `\d{2}` + sep + `\d{2}`,
-		`36` + sep + `\d{2}` + sep + `\d{2}` + sep + `\d{2}`,
-		`6[0-8]` + sep + `\d{2}` + sep + `\d{2}` + sep + `\d{2}`,
-		`9[0-3]` + sep + `\d{2}` + sep + `\d{2}` + sep + `\d{2}`,
-		`9[7-9]` + sep + `\d{2}` + sep + `\d{2}` + sep + `\d{2}`,
-	}
-	out, err := g.Regexify(g.pickString(regexes))
-	if err != nil {
-		return ""
-	}
+	out, _ := g.Regexify(`([012]\d|(9[1-357-9])( \d{2}){3}`)
 	return out
 }

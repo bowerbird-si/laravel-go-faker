@@ -45,7 +45,6 @@ type localeData struct {
 	lastName          []string
 	titleMale         []string
 	titleFemale       []string
-	titleNeutral      []string
 	personSuffix      []string
 	personPrefix      []string
 	lastNameFn        func(*Generator) string
@@ -69,7 +68,6 @@ type localeData struct {
 	streetSuffixLong        []string
 	buildingNumber          []string
 	postcode                []string
-	postcodes               []string
 	state                   []string
 	stateAbbr               []string
 	county                  []string
@@ -102,29 +100,20 @@ type localeData struct {
 	mobileCodeFn         func(*Generator) string
 
 	// Company
-	companyFormats     []string
-	companySuffix      []string
-	jobTitleFormat     []string
-	catchPhraseWords   [][]string
-	bsWords            [][]string
-	catchPhraseFormats []string
-	catchPhraseNouns   []string
-	catchPhraseVerbs   []string
-	catchPhraseAttrs   []string
-	wordsNotTwice      []string
-	einPrefixes        []string
-	siretNicFormats    []string
-	nlProduct          []string
-	nlType             []string
-	nlStore            []string
-	companyFn          func(*Generator) string
-	catchPhraseFn      func(*Generator) string
-	bsFn               func(*Generator) string
-	einFn              func(*Generator) string
-	companyVatFn       func(*Generator, string) (string, error)
-	companyBtwFn       func(*Generator) string
-	siretFn            func(*Generator, bool) string
-	sirenFn            func(*Generator, bool) string
+	companyFormats   []string
+	companySuffix    []string
+	jobTitleFormat   []string
+	catchPhraseNouns []string
+	catchPhraseVerbs []string
+	catchPhraseAttrs []string
+	companyFn        func(*Generator) string
+	catchPhraseFn    func(*Generator) string
+	bsFn             func(*Generator) string
+	einFn            func(*Generator) string
+	companyVatFn     func(*Generator, string) (string, error)
+	companyBtwFn     func(*Generator) string
+	siretFn          func(*Generator, bool) string
+	sirenFn          func(*Generator, bool) string
 
 	// Internet
 	freeEmailDomain []string
@@ -134,7 +123,6 @@ type localeData struct {
 	urlFormats      []string
 
 	// Payment
-	ibanCountry         string
 	banks               []bankEntry
 	bankAccountNumberFn func(*Generator, string, string, int) (string, error)
 	bankRoutingNumberFn func(*Generator) string

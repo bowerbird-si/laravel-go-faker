@@ -371,17 +371,17 @@ func ToUpper(s string) string {
 }
 
 var (
-	reAnchorStart   = regexp.MustCompile(`^/?\^?`)
-	reAnchorEnd     = regexp.MustCompile(`\$?/?$`)
-	reSingleQuant   = regexp.MustCompile(`\{(\d+)\}`)
-	reBracketQuant  = regexp.MustCompile(`(\[[^\]]+\])\{(\d+),(\d+)\}`)
-	reGroupQuant    = regexp.MustCompile(`(\([^\)]+\))\{(\d+),(\d+)\}`)
-	reCharQuant     = regexp.MustCompile(`(\\.|.)\{(\d+),(\d+)\}`)
-	reAltGroup      = regexp.MustCompile(`\((.*?)\)`)
-	reCharClass     = regexp.MustCompile(`\[([^\]]+)\]`)
-	reClassRange    = regexp.MustCompile(`([A-Za-z0-9_])-([A-Za-z0-9_])`)
-	reWordEscape    = regexp.MustCompile(`\\w`)
-	reDigitEscape   = regexp.MustCompile(`\\d`)
+	reAnchorStart  = regexp.MustCompile(`^/?\^?`)
+	reAnchorEnd    = regexp.MustCompile(`\$?/?$`)
+	reSingleQuant  = regexp.MustCompile(`\{(\d+)\}`)
+	reBracketQuant = regexp.MustCompile(`(\[[^\]]+\])\{(\d+),(\d+)\}`)
+	reGroupQuant   = regexp.MustCompile(`(\([^\)]+\))\{(\d+),(\d+)\}`)
+	reCharQuant    = regexp.MustCompile(`(\\.|.)\{(\d+),(\d+)\}`)
+	reAltGroup     = regexp.MustCompile(`\((.*?)\)`)
+	reCharClass    = regexp.MustCompile(`\[([^\]]+)\]`)
+	reClassRange   = regexp.MustCompile(`([A-Za-z0-9_])-([A-Za-z0-9_])`)
+	reWordEscape   = regexp.MustCompile(`\\w`)
+	reDigitEscape  = regexp.MustCompile(`\\d`)
 )
 
 // Regexify transforms a basic regular expression into a random string matching
@@ -550,7 +550,7 @@ func replaceUnescapedDot(s string, g *Generator) string {
 	return out.String()
 }
 
-// stripSingleBackslashes matches PHP's preg_replace('/\\(?!\\)/', '', $s).
+// stripSingleBackslashes matches PHP's preg_replace('/\\(?!\\)/', ”, $s).
 func stripSingleBackslashes(s string) string {
 	var out strings.Builder
 	out.Grow(len(s))

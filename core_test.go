@@ -117,7 +117,9 @@ func TestCoreProvidersMatchPHPOracleHashes(t *testing.T) {
 		{"iso8601", "b24c2b0977aa44d05d5828a2f8c173117dd0e180bd3c1f69c7e1223bd580f198", func(g *faker.Generator) (string, error) { return g.ISO8601(fixedNow), nil }},
 		{"date", "8f7951da4c5084ab0a7b8f93008f62d5bb534822de54c43c1f3d86519d7f51f3", func(g *faker.Generator) (string, error) { return g.Date("Y-m-d", fixedNow), nil }},
 		{"time", "c0c2f667e47fa43f07b47d51d6f1aaf5141d5cca279cdeaa746d132f5a6ba218", func(g *faker.Generator) (string, error) { return g.Time("H:i:s", fixedNow), nil }},
-		{"dateTimeAD", "5295a97ecca06a02057173b53eda556731f740a07f32ed4711c4ab347125dc73", func(g *faker.Generator) (string, error) { return g.DateTimeAD(fixedNow).Format("2006-01-02 15:04:05"), nil }},
+		{"dateTimeAD", "5295a97ecca06a02057173b53eda556731f740a07f32ed4711c4ab347125dc73", func(g *faker.Generator) (string, error) {
+			return g.DateTimeAD(fixedNow).Format("2006-01-02 15:04:05"), nil
+		}},
 		{"century", "fa39a7be5a69ca50404ba06e1b4139bd4c6c1ed63d0b82f5618172b1d7d8cd5b", func(g *faker.Generator) (string, error) { return g.Century(), nil }},
 		{"timezone", "a2d15c87291f18f2550796c98728e24493d9f60011acb92611729b991acf0bf7", func(g *faker.Generator) (string, error) { return g.Timezone() }},
 		{"timezone_US", "4d8533a4cf39e8dd31e24b2a055d6628f1e2457ab45b68999d83d0d6e9a70600", func(g *faker.Generator) (string, error) { return g.Timezone("US") }},

@@ -15,8 +15,8 @@ type markovTable struct {
 }
 
 var (
-	reWhitespace     = regexp.MustCompile(`\s+`)
-	reTrailingPunct  = regexp.MustCompile(`[ ,\-:;\x{2013}\x{2014}]+$`)
+	reWhitespace    = regexp.MustCompile(`\s+`)
+	reTrailingPunct = regexp.MustCompile(`[ ,\-:;\x{2013}\x{2014}]+$`)
 )
 
 // RealText generates Markov-chain text from the active locale's public-domain

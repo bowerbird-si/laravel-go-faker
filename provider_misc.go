@@ -353,7 +353,7 @@ func (g *Generator) UUID3() string {
 
 	tLo := (uint32(h[0]) << 24) | (uint32(h[1]) << 16) | (uint32(h[2]) << 8) | uint32(h[3])
 	tMi := (uint16(h[4]) << 8) | uint16(h[5])
-	tHi := ((uint16(h[6]) << 8) | uint16(h[7]))&0x0fff | (3 << 12)
+	tHi := ((uint16(h[6])<<8)|uint16(h[7]))&0x0fff | (3 << 12)
 	csHi := (h[8] & 0x3f) | (1 << 7)
 	csLo := h[9]
 

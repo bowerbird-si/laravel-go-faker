@@ -1082,9 +1082,6 @@ func buildLocaleEnUS() *localeData {
 	d.companyFormats = enUSCompanyFormats
 	d.companySuffix = enUSCompanySuffix
 	d.jobTitleFormat = enUSJobTitleFormat
-	d.catchPhraseWords = enUSCatchPhraseWords
-	d.bsWords = enUSBSWords
-	d.einPrefixes = enUSEINPrefixes
 	d.catchPhraseFn = func(g *Generator) string {
 		parts := make([]string, len(enUSCatchPhraseWords))
 		for i, group := range enUSCatchPhraseWords {
