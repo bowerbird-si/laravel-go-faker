@@ -1,0 +1,73 @@
+tagline = "Seeded, deterministic fake-data generator matching fakerphp/faker byte for byte."
+lead = "Go port of fakerphp/faker v1.24.1 with a stdlib-only core and a Laravel for Go v0.3.0 adapter. Reproduces PHP MT19937 sequences, all core providers, seven locales (en_US, en_GB, nl_NL, nl_BE, fr_BE, fr_FR, de_DE), and factory and seeder helpers with bounded retries and no network access."
+install = "go get github.com/bowerbird-si/laravel-go-faker"
+
+[[feature]]
+title = "Byte-for-byte PHP MT19937 parity"
+text = "Reproduces PHP mt_srand and mt_rand range scaling for 32-bit and 64-bit spans so seeded fixtures match PHP output exactly."
+
+[[feature]]
+title = "Stdlib-only core package"
+text = "The root faker package uses only the Go standard library and passes 32-bit and race-detector checks without framework dependencies."
+
+[[feature]]
+title = "All core providers"
+text = "Covers Base, Lorem, Person, Address, PhoneNumber, Company, Internet, DateTime, Payment, Color, File, Uuid, Barcode, Miscellaneous, Medical, Text, UserAgent, Biased, HtmlLorem, Version, and offline Image URLs."
+
+[[feature]]
+title = "Seven European and English locales"
+text = "Ships en_US, en_GB, nl_NL, nl_BE, fr_BE, fr_FR, and de_DE with locale data, Markov text corpora, and regional VAT, BSN, RRN, NIR, NINO, SSN, SIREN, and SIRET formatters."
+
+[[feature]]
+title = "Modifiers with bounded retries"
+text = "Provides Seed, Unique, Optional, and Valid with explicit retry caps that return ErrOverflow instead of spinning forever."
+
+[[feature]]
+title = "Laravel for Go v0.3.0 factories and seeders"
+text = "Subpackage laravelfaker registers Config and per-context generators, wires go.laravel.com/factory streams, and pairs with go.laravel.com/laraveltest clocks."
+
+[[example]]
+title = "Seeded generator"
+lang = "go"
+code = """
+g, err := faker.New(faker.WithLocale("en_US"), faker.WithSeed(42))
+if err != nil {
+	return err
+}
+fmt.Println(g.ColorName())
+fmt.Println(g.City())
+fmt.Println(g.SentenceWith(6, true))
+"""
+
+[[example]]
+title = "Unique and optional modifiers"
+lang = "go"
+code = """
+g, err := faker.New(faker.WithSeed(42))
+if err != nil {
+	return err
+}
+u := g.Unique(faker.WithUniqueMaxRetries(100))
+digit, err := u.RandomDigit()
+if err != nil {
+	return err
+}
+maybe, ok, err := faker.OptionalCall(g.Optional(faker.WithWeight(0.5)), -1, func() (int, error) {
+	return g.RandomDigit(), nil
+})
+_, _, _ = digit, maybe, ok
+"""
+
+[[example]]
+title = "Laravel factory integration"
+lang = "go"
+code = """
+postFactory := laravelfaker.NewFactory(func(gen *faker.Generator, _ *factory.Faker) Post {
+	return Post{
+		Title: gen.SentenceWith(3, false),
+		Slug:  gen.SlugWith(2, false),
+	}
+})
+ctx := factory.WithFaker(context.Background(), &factory.Faker{Seed: 42})
+post := postFactory.Make(ctx)
+"""
