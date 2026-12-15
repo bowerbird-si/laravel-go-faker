@@ -13,7 +13,7 @@ url = "https://github.com/FakerPHP/Faker"
 # The fixtures come from their owner, the Rust port of fakerphp/faker.
 # `scripts/kit parity sync` copies them into `path`; ability ids are shared.
 count = 383
-source = "github.com/bowerbird-si/laravel-rust-faker@946433ed6ca78afd58eddf6144a73d764c521848:conformance/fixtures"
+source = "github.com/bowerbird-si/laravel-rust-faker@4be47abce2fc811b91733e194e781b72550ad241:conformance/fixtures"
 path = "testdata/conformance"
 
 [parity]
