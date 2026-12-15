@@ -66,7 +66,7 @@ See the [guide](https://github.com/bowerbird-si/laravel-go-faker/blob/main/docs/
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
-9 tests · 0 PHP fixtures (counted by `kit readme`)
+15 tests · 0 PHP fixtures · 3 fuzz targets (counted by `kit readme`)
 <!-- /kit:counts -->
 
 <!-- kit:related -->
