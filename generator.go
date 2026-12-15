@@ -117,8 +117,8 @@ func WithMaxRegexOutputLength(n int) Option {
 
 // WithIntlTransliteration controls whether [Generator.UserName] and
 // [Generator.DomainWord] use ICU Latin-ASCII transliteration rules (matching
-// PHP with ext-intl enabled, the default) or Faker's fallback ASCII table
-// (matching PHP without ext-intl).
+// PHP with ext-intl enabled) or Faker's built-in ASCII table (matching PHP
+// without ext-intl, the default for deterministic cross-platform output).
 func WithIntlTransliteration(enabled bool) Option {
 	return func(c *generatorConfig) {
 		c.useIntlTranslit = enabled
@@ -162,7 +162,7 @@ func New(opts ...Option) (*Generator, error) {
 		maxPatternLen:     DefaultMaxPatternLength,
 		maxRegexOutputLen: DefaultMaxRegexOutputLength,
 		maxRegexQuant:     DefaultMaxRegexQuantifier,
-		useIntlTranslit:   true,
+		useIntlTranslit:   false,
 	}
 	for _, opt := range opts {
 		if opt != nil {

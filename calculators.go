@@ -2,6 +2,7 @@ package faker
 
 import (
 	"fmt"
+	"strconv"
 	"strings"
 )
 
@@ -204,4 +205,173 @@ func ISBN10IsValid(isbn string) bool {
 		return false
 	}
 	return check == isbn[9:]
+}
+
+// IsValidBSN reports whether s is a 9-digit Dutch Burgerservicenummer (BSN)
+// satisfying the Dutch 11-proof checksum.
+func IsValidBSN(s string) bool {
+	if len(s) != 9 {
+		return false
+	}
+	sum := 0
+	for i := range 9 {
+		if s[i] < '0' || s[i] > '9' {
+			return false
+		}
+		d := int(s[i] - '0')
+		if i == 8 {
+			sum -= d
+		} else {
+			sum += (9 - i) * d
+		}
+	}
+	return sum > 0 && sum%11 == 0
+}
+
+// IsValidBERRN reports whether s is an 11-digit Belgian Rijksregisternummer
+// satisfying the mod-97 checksum (for 1900s or 2000s births).
+func IsValidBERRN(s string) bool {
+	if len(s) != 11 {
+		return false
+	}
+	for i := range 11 {
+		if s[i] < '0' || s[i] > '9' {
+			return false
+		}
+	}
+	base, err := strconv.ParseInt(s[:9], 10, 64)
+	if err != nil {
+		return false
+	}
+	check, err := strconv.ParseInt(s[9:], 10, 64)
+	if err != nil {
+		return false
+	}
+	if 97-(base%97) == check {
+		return true
+	}
+	base2000, err := strconv.ParseInt("2"+s[:9], 10, 64)
+	if err != nil {
+		return false
+	}
+	return 97-(base2000%97) == check
+}
+
+// IsValidBEVAT reports whether s is a Belgian VAT number ("BE0..." or "BE 0...")
+// satisfying the mod-97 check.
+func IsValidBEVAT(s string) bool {
+	cleaned := strings.ReplaceAll(strings.TrimPrefix(s, "BE"), " ", "")
+	if len(cleaned) != 10 {
+		return false
+	}
+	for i := range 10 {
+		if cleaned[i] < '0' || cleaned[i] > '9' {
+			return false
+		}
+	}
+	base, err := strconv.ParseInt(cleaned[:8], 10, 64)
+	if err != nil {
+		return false
+	}
+	check, err := strconv.ParseInt(cleaned[8:], 10, 64)
+	if err != nil {
+		return false
+	}
+	return 97-(base%97) == check
+}
+
+// IsValidFRNIR reports whether s is a 15-character French NIR/INSEE number
+// (spaces optional) satisfying the mod-97 key check (including 2A/2B Corsica).
+func IsValidFRNIR(s string) bool {
+	cleaned := strings.ReplaceAll(s, " ", "")
+	if len(cleaned) != 15 {
+		return false
+	}
+	body := cleaned[:13]
+	keyStr := cleaned[13:]
+	key, err := strconv.ParseInt(keyStr, 10, 64)
+	if err != nil {
+		return false
+	}
+	if strings.Contains(body, "2A") {
+		body = strings.ReplaceAll(body, "2A", "19")
+	} else if strings.Contains(body, "2B") {
+		body = strings.ReplaceAll(body, "2B", "18")
+	}
+	val, err := strconv.ParseInt(body, 10, 64)
+	if err != nil {
+		return false
+	}
+	return 97-(val%97) == key
+}
+
+// IsValidFRVAT reports whether s is a French VAT number ("FRXX..." or spaced)
+// satisfying the SIREN Luhn and mod-97 key checks.
+func IsValidFRVAT(s string) bool {
+	cleaned := strings.ReplaceAll(strings.TrimPrefix(s, "FR"), " ", "")
+	if len(cleaned) != 11 {
+		return false
+	}
+	key, err := strconv.ParseInt(cleaned[:2], 10, 64)
+	if err != nil {
+		return false
+	}
+	sirenStr := cleaned[2:]
+	if !LuhnIsValid(sirenStr) {
+		return false
+	}
+	sirenVal, err := strconv.ParseInt(sirenStr, 10, 64)
+	if err != nil {
+		return false
+	}
+	return (12+3*(sirenVal%97))%97 == key
+}
+
+// IsValidGBVAT reports whether s is a UK VAT number ("GB..." standard, branch,
+// government, or health authority) matching FakerPHP's UK VAT rules.
+func IsValidGBVAT(s string) bool {
+	if !strings.HasPrefix(s, "GB") {
+		return false
+	}
+	rest := strings.TrimPrefix(s, "GB")
+	if strings.HasPrefix(rest, "GD") || strings.HasPrefix(rest, "HA") {
+		if len(rest) != 5 {
+			return false
+		}
+		n, err := strconv.Atoi(rest[2:])
+		if err != nil {
+			return false
+		}
+		if strings.HasPrefix(rest, "GD") {
+			return n >= 0 && n <= 499
+		}
+		return n >= 500 && n <= 999
+	}
+	digits := strings.ReplaceAll(rest, " ", "")
+	if len(digits) != 9 && len(digits) != 12 {
+		return false
+	}
+	for i := range len(digits) {
+		if digits[i] < '0' || digits[i] > '9' {
+			return false
+		}
+	}
+	return enGBMod97(digits[:7], true) == digits[7:9]
+}
+
+// IsValidUSRouting reports whether s is a 9-digit US ABA bank routing number
+// satisfying the 7/3/9 weighted mod-10 checksum.
+func IsValidUSRouting(s string) bool {
+	if len(s) != 9 {
+		return false
+	}
+	for i := range 9 {
+		if s[i] < '0' || s[i] > '9' {
+			return false
+		}
+	}
+	check := (7*(int(s[0]-'0')+int(s[3]-'0')+int(s[6]-'0')) +
+		3*(int(s[1]-'0')+int(s[4]-'0')+int(s[7]-'0')) +
+		9*(int(s[2]-'0')+int(s[5]-'0'))) % 10
+	return check == int(s[8]-'0')
 }

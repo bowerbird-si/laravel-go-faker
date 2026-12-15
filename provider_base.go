@@ -167,6 +167,14 @@ func RandomElement[T any](g *Generator, items []T) (T, bool) {
 	return items[int(g.rng.IntRange(0, int64(len(items)-1)))], true
 }
 
+// RandomKey returns a random key from an ordered slice of keys, or (zero, false)
+// if keys is empty.
+//
+// PHP equivalent: Faker\Provider\Base::randomKey.
+func RandomKey[K comparable](g *Generator, keys []K) (K, bool) {
+	return RandomElement(g, keys)
+}
+
 func (g *Generator) pickString(items []string) string {
 	if len(items) == 0 {
 		return ""

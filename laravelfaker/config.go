@@ -30,17 +30,17 @@ type Config struct {
 	Timezone string
 
 	// IntlTransliteration selects ICU Latin-ASCII transliteration rules matching
-	// PHP with ext-intl (FAKER_INTL_TRANSLITERATION, default true).
+	// PHP with ext-intl (FAKER_INTL_TRANSLITERATION, default false).
 	IntlTransliteration bool
 }
 
 // DefaultConfig returns a [Config] with FakerPHP defaults ("en_US", random
-// seed, UTC timezone, ext-intl transliteration enabled).
+// seed, UTC timezone, built-in ASCII transliteration).
 func DefaultConfig() Config {
 	return Config{
 		Locale:              faker.DefaultLocale,
 		Timezone:            "UTC",
-		IntlTransliteration: true,
+		IntlTransliteration: false,
 	}
 }
 
