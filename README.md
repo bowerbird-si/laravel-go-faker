@@ -50,7 +50,7 @@ Follows [fakerphp/faker](https://github.com/FakerPHP/Faker) 1.24.1 (commit `e0ee
 
 | Parity level | Abilities | Covered | Diverged | Planned | PHP fixtures | Last verified |
 | --- | --- | --- | --- | --- | --- | --- |
-| core | 116 | 44 | 4 | 68 | 383 | 2026-12-30 |
+| core | 116 | 44 | 4 | 68 | 383 | 2026-12-29 |
 
 Every ability is listed in [`parity.toml`](https://github.com/bowerbird-si/laravel-go-faker/blob/main/parity.toml), with the tests that cover it or the reason it differs.
 <!-- /kit:parity -->
