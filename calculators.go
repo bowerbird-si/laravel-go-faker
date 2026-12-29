@@ -335,7 +335,7 @@ func IsValidGBVAT(s string) bool {
 	}
 	rest := strings.TrimPrefix(s, "GB")
 	if strings.HasPrefix(rest, "GD") || strings.HasPrefix(rest, "HA") {
-		if len(rest) != 5 {
+		if len(rest) != 5 || rest[2] < '0' || rest[2] > '9' {
 			return false
 		}
 		n, err := strconv.Atoi(rest[2:])
@@ -347,7 +347,20 @@ func IsValidGBVAT(s string) bool {
 		}
 		return n >= 500 && n <= 999
 	}
-	digits := strings.ReplaceAll(rest, " ", "")
+	if len(rest) > 15 {
+		return false
+	}
+	if strings.Contains(rest, " ") {
+		fields := strings.Split(rest, " ")
+		if (len(fields) != 3 && len(fields) != 4) || len(fields[0]) != 3 || len(fields[1]) != 4 || (len(fields[2]) != 1 && len(fields[2]) != 2) || (len(fields) == 4 && len(fields[3]) != 3) {
+			return false
+		}
+		if len(fields[2]) == 1 {
+			fields[2] = "0" + fields[2]
+		}
+		rest = strings.Join(fields, "")
+	}
+	digits := rest
 	if len(digits) != 9 && len(digits) != 12 {
 		return false
 	}

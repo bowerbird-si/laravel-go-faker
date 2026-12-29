@@ -5,7 +5,6 @@ import (
 	"hash/fnv"
 	"runtime"
 	"sync"
-	"time"
 	"weak"
 
 	laravel "go.laravel.com"
@@ -46,8 +45,6 @@ func generatorForFactory(base *factory.Faker, opts []faker.Option) *syncedGenera
 	}
 	if base.Clock != nil {
 		allOpts = append(allOpts, faker.WithClock(base.Clock))
-	} else {
-		allOpts = append(allOpts, faker.WithClock(func() time.Time { return base.Now() }))
 	}
 	allOpts = append(allOpts, opts...)
 

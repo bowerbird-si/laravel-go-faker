@@ -28,7 +28,7 @@ var (
 	scanReSSN        = regexp.MustCompile(`\b\d{3}-\d{2}-\d{4}\b`)
 	scanReNINO       = regexp.MustCompile(`\b[A-CEGHJ-PR-TW-Z]{2}\d{6}[A-D]\b`)
 	scanReFRNIR      = regexp.MustCompile(`\b[12]\s?\d{2}\s?(?:0[1-9]|1[0-2])\s?(?:\d{2}|2[AB])\s?\d{3}\s?\d{3}\s?\d{2}\b`)
-	scanReVAT        = regexp.MustCompile(`\b(?:NL\d{9}B\d{2}|BE\s?0\d{9}|FR\s?\d{2}\s?\d{3}\s?\d{3}\s?\d{3}|GB\d{3}\s\d{4}\s\d{2})\b`)
+	scanReVAT        = regexp.MustCompile(`\b(?:NL\d{9}B\d{2}|BE\s?0\d{9}|FR\s?\d{2}\s?\d{3}\s?\d{3}\s?\d{3}|GB(?:GD|HA)\d{3}|GB\d{3}\s\d{4}\s\d{1,2})\b`)
 	scanReDigits9    = regexp.MustCompile(`\b\d{9}\b`)
 	scanReDigits11   = regexp.MustCompile(`\b\d{11}\b`)
 )

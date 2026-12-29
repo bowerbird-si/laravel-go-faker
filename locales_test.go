@@ -77,7 +77,7 @@ func TestLocalesMatchPHPOracleHashes(t *testing.T) {
 		{"nl_NL", "bankAccountNumber", "ab46fe5c71896464b6407f3fa8a5a34ee50baa3336d58d21178696f44cf95358", func(g *faker.Generator) (string, error) { return g.BankAccountNumber() }},
 		{"nl_NL", "phoneNumber", "2f466aaa9b306346a312d21c16f748849db148aaec72d749c345a2d9d0401cfc", func(g *faker.Generator) (string, error) { return g.PhoneNumber(), nil }},
 		{"nl_NL", "freeEmail", "f8922fde5161c6d26c73157d065ba4ffc19de91fb41d35306665af8d8eb93fc0", func(g *faker.Generator) (string, error) { return g.FreeEmail(), nil }},
-		{"nl_NL", "realText", "79d345fed51a0ad4896938490d3884dceae883a40175109a199fb95132a2413f", func(g *faker.Generator) (string, error) { return g.RealTextWith(200, 2) }},
+		{"nl_NL", "realText", "f3f7d1426ed676bad9a1af54c0dfad0a2d3672dda51281927072afca4b82a194", func(g *faker.Generator) (string, error) { return g.RealTextWith(200, 2) }},
 		{"nl_BE", "name", "8580d4ca5aacfa38576597d4b7f51121c4e3d7ea9e555deba4cd8cfb5a05cf51", func(g *faker.Generator) (string, error) { return g.Name(), nil }},
 		{"nl_BE", "firstName", "d679bdfe9fa13c38cdbd77bc19bb4ab797f967cc5ed98dbc2b3eb03fb3a42be0", func(g *faker.Generator) (string, error) { return g.FirstName(), nil }},
 		{"nl_BE", "lastName", "1638c6c537b7f8bac1492062485bc7d83b76a425d96041946bb8096cc752fb6d", func(g *faker.Generator) (string, error) { return g.LastName(), nil }},

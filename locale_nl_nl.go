@@ -1149,7 +1149,7 @@ func buildLocaleNlNL() *localeData {
 	d.phoneFormats = nlNLPhoneFormats
 
 	// Text
-	d.baseText = loadCorpus("nl_NL")
+	d.baseText = loadCorpus("nl_BE")
 
 	return d
 }

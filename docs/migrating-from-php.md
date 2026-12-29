@@ -60,16 +60,16 @@ maybe, ok, err := faker.OptionalCall(g.Optional(faker.WithWeight(0.5)), -1, func
 | `$faker->randomFloat($dec, $min, $max)` | `g.RandomFloatWith(dec, min, max)` |
 | `$faker->sentence($nb, $var)` | `g.SentenceWith(nb, var)` |
 | `$faker->dateTimeBetween($start, $end)` | `g.DateTimeBetween(startTime, endTime)` |
-| `$faker->imageUrl(...)` | `g.ImageURL(faker.ImageURLOptions{...})` |
+| `$faker->imageUrl(...)` | `g.ImageURL(faker.WithImageSize(640, 480))` |
 | `config('app.faker_locale')` / `APP_FAKER_LOCALE` | `FAKER_LOCALE` (falls back to `APP_FAKER_LOCALE`, default `en_US`) |
 | `fake()` in Laravel factories | `laravelfaker.NewFactory(...)` / `laravelfaker.From(ctx)` |
-| `fake()->seed(...)` in seeders | `laravelfaker.Seeder(name, fn)` / `laravelfaker.SeedForTest(ctx, seed)` |
+| `fake()->seed(...)` in seeders | `laravelfaker.Seeder(name, fn)` / `laravelfaker.SeedForTest(t, faker.WithSeed(seed))` |
 
 ## Deliberate differences from PHP
 
 Every `diverged` ability in [`parity.toml`](../parity.toml) is listed below:
 
-1. **No network image downloads (`image.image`):** PHP's `Image::image()` fetches a placeholder image over HTTP and writes it to disk. `laravel-go-faker` performs no network calls; `g.Image()` always returns `faker.ErrNetworkDisabled`. Use `g.ImageURL(...)` for deterministic placeholder URLs, or generate local bytes in your test helper.
+1. **No network image downloads (`image.image`):** PHP's `Image::image()` fetches a placeholder image over HTTP and writes it to disk. `laravel-go-faker` performs no network calls; `g.Image(targetDir)` always returns `faker.ErrNetworkDisabled`. Use `g.ImageURL(...)` for deterministic placeholder URLs, or generate local bytes in your test helper.
 2. **Built-in ASCII transliteration by default (`internet.transliterate_intl`):** PHP's `Internet::transliterate()` switches to ICU's `Transliterator` whenever `ext-intl` is loaded, which changes output across ICU releases. `laravel-go-faker` defaults to Faker's built-in ASCII transliteration table (matching PHP without `ext-intl`) so output stays deterministic across machines. Pass `faker.WithIntlTransliteration(true)` or set `FAKER_INTL_TRANSLITERATION=true` if you need extended Latin transliteration.
 3. **No PHP ORM entity populators (`orm.adapters`):** `Faker\ORM\Doctrine`, `Propel`, `CakePHP`, `Mandango`, and `Spot` do not apply to Laravel for Go. Use `laravelfaker.NewFactory`, `laravelfaker.State`, `laravelfaker.Sequence`, and `laravelfaker.Seeder` instead.
 
@@ -80,3 +80,7 @@ Every `diverged` ability in [`parity.toml`](../parity.toml) is listed below:
 - **Locale-specific methods on unsupported locales:** calling a locale-specific formatter such as `g.BSN()` on an `en_US` generator returns `ErrUnknownFormatter` (or falls back where upstream Faker falls back to `en_US`), rather than invoking `__call` dynamically.
 - **PHP array key types:** PHP's `fr_FR` `Address::departmentNumber()` returns `int` for numeric codes and `string` for `"2A"`/`"2B"`. Go always returns `string`.
 - **Single-goroutine ownership:** like a PHP `$faker` instance, a `*faker.Generator` mutates its internal PRNG state and is not safe to share across goroutines without a lock.
+
+## Dutch text
+
+The `nl_NL` text provider uses the Belgian Dutch corpus for Markov text. Expect different text from PHP for that locale. Other providers still use their own locale data.

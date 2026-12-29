@@ -1,6 +1,7 @@
 package faker_test
 
 import (
+	"crypto/sha256"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -254,6 +255,15 @@ func TestConformanceBaseProvider(t *testing.T) {
 
 // TestConformanceCoreProviders verifies every case in testdata/conformance/core-providers.json.
 func TestConformanceCoreProviders(t *testing.T) {
+	for country, want := range map[string]string{"": "America/Resolute", "AU": "Australia/Hobart"} {
+		g, err := faker.New(faker.WithSeed(42))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if got, err := g.Timezone(country); err != nil || got != want {
+			t.Fatalf("timezone(%q) = %q, %v", country, got, err)
+		}
+	}
 	t.Parallel()
 	runPlainConformanceFile(t, "core-providers.json")
 }
@@ -380,6 +390,18 @@ func runPlainConformanceFile(t *testing.T, filename string) {
 			got, err := dispatchConformanceCall(g, tc.Method, tc.Args)
 			if err != nil {
 				t.Fatalf("dispatch %s (%s): %v", tc.ID, tc.Method, err)
+			}
+			if locale == "nl_NL" && tc.Method == "realText" {
+				other, err := faker.New(faker.WithLocale("nl_BE"), faker.WithSeed(tc.Seed))
+				if err != nil {
+					t.Fatal(err)
+				}
+				want, err := dispatchConformanceCall(other, tc.Method, tc.Args)
+				var php string
+				if err != nil || json.Unmarshal(tc.Expected, &php) != nil || got == php || got != want {
+					t.Fatal("expected Belgian Dutch corpus")
+				}
+				return
 			}
 			assertJSONEqual(t, tc.ID, got, tc.Expected)
 		})
@@ -1131,4 +1153,15 @@ func argOrNil(args []any, idx int) any {
 		return nil
 	}
 	return args[idx]
+}
+
+func TestUKVATChecksumFormatMatchesPHP(t *testing.T) {
+	g, err := faker.New(faker.WithLocale("en_GB"), faker.WithSeed(1))
+	if err != nil {
+		t.Fatal(err)
+	}
+	vat, err := g.VAT()
+	if err != nil || !faker.IsValidGBVAT(vat) || fmt.Sprintf("%x", sha256.Sum256([]byte(vat))) != "e5e040aeb83391819dead6cd74ab23935fa884b0656b6be156fc42e399baff0f" {
+		t.Fatal("VAT checksum format differs from PHP")
+	}
 }

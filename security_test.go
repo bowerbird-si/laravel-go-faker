@@ -84,3 +84,29 @@ func TestSecurityBoundsAndNoPanics(t *testing.T) {
 		t.Fatalf("BiasedNumberBetween always-false: got %v, want ErrOverflow", err)
 	}
 }
+
+func TestProviderBoundaryValues(t *testing.T) {
+	g, err := faker.New(faker.WithSeed(7))
+	if err != nil {
+		t.Fatal(err)
+	}
+	largest := int(^uint(0) >> 1)
+	if _, err := faker.RandomElements(g, []int{1}, largest, true); !errors.Is(err, faker.ErrInputTooLarge) {
+		t.Fatal(err)
+	}
+	if _, err := g.RealTextBetween(1, largest, 2); !errors.Is(err, faker.ErrInputTooLarge) {
+		t.Fatal(err)
+	}
+	if len(g.Words(largest)) != faker.MaxLoremCount {
+		t.Fatal("word count")
+	}
+	for _, n := range []int{1024, 2048, 4096} {
+		template := strings.Repeat("{", n)
+		if got, err := g.Parse(template); err != nil || got != template {
+			t.Fatal("unclosed template")
+		}
+	}
+	if v, err := g.BiasedNumberBetween(-1<<63, 1<<63-1, nil); err != nil || v == -1<<63 {
+		t.Fatal("full integer range")
+	}
+}

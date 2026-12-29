@@ -15,7 +15,7 @@ const (
 	DefaultMaxRetries = 10000
 
 	// MaxAllowedRetries is the hard upper bound on Unique/Valid retry counts.
-	MaxAllowedRetries = 1_000_000
+	MaxAllowedRetries = 100_000
 
 	// DefaultMaxPatternLength caps pattern lengths passed to Numerify, Lexify,
 	// Bothify, Asciify, Regexify, and Parse.
@@ -25,7 +25,7 @@ const (
 	DefaultMaxRegexOutputLength = 16384
 
 	// DefaultMaxRegexQuantifier caps any single {m,n} repetition count in Regexify.
-	DefaultMaxRegexQuantifier = 1024
+	DefaultMaxRegexQuantifier = 1000
 
 	// MaxParseDepth caps recursive {{ token }} expansion in Parse.
 	MaxParseDepth = 16
@@ -37,10 +37,10 @@ const (
 	MaxTextChars = 1_000_000
 
 	// MaxHTMLDepth caps tree depth in RandomHTML.
-	MaxHTMLDepth = 16
+	MaxHTMLDepth = 10
 
 	// MaxHTMLWidth caps sibling width in RandomHTML.
-	MaxHTMLWidth = 32
+	MaxHTMLWidth = 20
 )
 
 // Option configures a [Generator] created with [New].
@@ -116,7 +116,7 @@ func WithMaxRegexOutputLength(n int) Option {
 }
 
 // WithIntlTransliteration controls whether [Generator.UserName] and
-// [Generator.DomainWord] use ICU Latin-ASCII transliteration rules (matching
+// [Generator.DomainWord] use extended Latin transliteration (approximating
 // PHP with ext-intl enabled) or Faker's built-in ASCII table (matching PHP
 // without ext-intl, the default for deterministic cross-platform output).
 func WithIntlTransliteration(enabled bool) Option {

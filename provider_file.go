@@ -516,7 +516,7 @@ func (g *Generator) File(sourceDir, targetDir string, fullPath bool) (string, er
 	if err != nil || !dstInfo.IsDir() {
 		return "", fmt.Errorf("%w: target directory %q does not exist or is not a directory", ErrInvalidArgument, targetDir)
 	}
-	if srcClean == dstClean {
+	if os.SameFile(srcInfo, dstInfo) {
 		return "", fmt.Errorf("%w: source and target directories must differ", ErrInvalidArgument)
 	}
 
@@ -567,7 +567,7 @@ func copyRegularFile(srcPath, dstPath string) error {
 	}
 	defer func() { _ = in.Close() }()
 
-	out, err := os.OpenFile(dstPath, os.O_CREATE|os.O_WRONLY|os.O_TRUNC, 0o600)
+	out, err := os.OpenFile(dstPath, os.O_CREATE|os.O_WRONLY|os.O_EXCL, 0o600)
 	if err != nil {
 		return fmt.Errorf("faker: create target file: %w", err)
 	}

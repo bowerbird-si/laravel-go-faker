@@ -1,19 +1,19 @@
 # laravel-go-faker
 
 <!-- kit:badges -->
-[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-go-faker/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-go-faker/actions/workflows/ci.yml) [![status: pre-release](https://img.shields.io/badge/status-pre--release-orange?style=flat)](#status-and-licence) [![docs](https://img.shields.io/badge/docs-guide-blue?style=flat&logo=readthedocs)](https://github.com/bowerbird-si/laravel-go-faker/blob/main/docs/index.md) [![PHP parity: core](https://img.shields.io/badge/parity-core%20%C2%B7%20383%20fixtures-green?style=flat&logo=php)](#php-parity) [![Go 1.27](https://img.shields.io/badge/Go-1.27-blue?style=flat&logo=go)](#compatibility) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue?style=flat)](LICENSE)
+[![CI](https://img.shields.io/github/actions/workflow/status/bowerbird-si/laravel-go-faker/ci.yml?branch=main&style=flat&logo=githubactions&logoColor=white&label=CI)](https://github.com/bowerbird-si/laravel-go-faker/actions/workflows/ci.yml) [![status: alpha](https://img.shields.io/badge/status-alpha-orange?style=flat)](#status-and-licence) [![Go reference](https://img.shields.io/badge/pkg.go.dev-reference-blue?style=flat&logo=go)](https://pkg.go.dev/github.com/bowerbird-si/laravel-go-faker) [![docs](https://img.shields.io/badge/docs-guide-blue?style=flat&logo=readthedocs)](https://oss.bowerbird.si/go-faker/) [![PHP parity: core](https://img.shields.io/badge/parity-core%20%C2%B7%20383%20fixtures-green?style=flat&logo=php)](#php-parity) [![Go 1.27](https://img.shields.io/badge/Go-1.27-blue?style=flat&logo=go)](#compatibility) [![Licence: MIT](https://img.shields.io/badge/licence-MIT-blue?style=flat)](LICENSE) [![Discord](https://img.shields.io/badge/community-Discord-5865F2?style=flat&logo=discord)](https://bowerbird.si/community)
 <!-- /kit:badges -->
 
 Go port of [`fakerphp/faker`](https://github.com/FakerPHP/Faker): seeded, deterministic fake-data generator with core providers, locales, and Laravel factory helpers. Community package, not affiliated with Laravel.
 
-It produces the same seeded output as `fakerphp/faker` v1.24.1 on Laravel for Go, and is tested against shared fixtures that PHP itself generates.
+The test suite checks seeded output against 383 PHP fixtures from `fakerphp/faker` v1.24.1. See [Differences from PHP](#differences-from-php) for exceptions.
 
-**Status:** in development, not released yet.
+**Status:** 0.1.0 (alpha).
 
 ## Quick start
 
 ```sh
-go get github.com/bowerbird-si/laravel-go-faker
+go get github.com/bowerbird-si/laravel-go-faker@v0.1.0
 ```
 
 ```go
@@ -50,14 +50,15 @@ Follows [fakerphp/faker](https://github.com/FakerPHP/Faker) 1.24.1 (commit `e0ee
 
 | Parity level | Abilities | Covered | Diverged | Planned | PHP fixtures | Last verified |
 | --- | --- | --- | --- | --- | --- | --- |
-| core | 116 | 45 | 3 | 68 | 383 | 2026-12-15 |
+| core | 116 | 44 | 4 | 68 | 383 | 2026-12-30 |
 
 Every ability is listed in [`parity.toml`](https://github.com/bowerbird-si/laravel-go-faker/blob/main/parity.toml), with the tests that cover it or the reason it differs.
 <!-- /kit:parity -->
 
 ## Differences from PHP
 
-- **No network image downloads (`image.image`):** `g.Image()` returns `faker.ErrNetworkDisabled` instead of fetching a remote image over HTTP. Use `g.ImageURL(...)` to generate placeholder URLs offline.
+- **Dutch text.** The `nl_NL` Markov text provider uses the `nl_BE` corpus. Other Dutch providers keep their own locale data.
+- **No network image downloads (`image.image`):** `g.Image(targetDir)` returns `faker.ErrNetworkDisabled` instead of fetching a remote image over HTTP. Use `g.ImageURL(...)` to generate placeholder URLs offline.
 - **Built-in ASCII transliteration by default (`internet.transliterate_intl`):** `Internet` formatters default to Faker's built-in ASCII table (matching PHP without `ext-intl`) so seeded output stays deterministic across ICU versions. Enable extended transliteration with `faker.WithIntlTransliteration(true)`.
 - **No PHP ORM entity populators (`orm.adapters`):** PHP ORM populators (Doctrine, Propel, CakePHP, Mandango, Spot) do not apply to Laravel for Go. Use `laravelfaker.NewFactory`, `laravelfaker.State`, `laravelfaker.Sequence`, and `laravelfaker.Seeder` instead.
 
@@ -70,11 +71,11 @@ See the [guide](https://github.com/bowerbird-si/laravel-go-faker/blob/main/docs/
 <!-- kit:compatibility -->
 | Module | Framework | Lowest supported | Latest tested | Go |
 | --- | --- | --- | --- | --- |
-| `github.com/bowerbird-si/laravel-go-faker` | `go.laravel.com` v0.3.0 | v0.3.0 | v0.3.0 | 1.27 |
+| `github.com/bowerbird-si/laravel-go-faker` | `go.laravel.com` v0.7.0 | v0.7.0 | v0.7.0 | 1.27 |
 <!-- /kit:compatibility -->
 
 <!-- kit:counts -->
-38 tests · 383 PHP fixtures · 3 fuzz targets (counted by `kit readme`)
+40 tests · 383 PHP fixtures · 3 fuzz targets (counted by `kit readme`)
 <!-- /kit:counts -->
 
 <!-- kit:related -->

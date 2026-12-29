@@ -15,19 +15,19 @@ All pattern expansion, retry loops, and tree builders enforce hard upper bounds 
 | Limit | Constant | Default / hard bound | Applies to |
 | --- | --- | --- | --- |
 | Retry default | `DefaultMaxRetries` | `10000` | `Unique`, `Valid` |
-| Retry hard cap | `MaxAllowedRetries` | `1000000` | `WithUniqueMaxRetries`, `WithValidMaxRetries`, `ValidCall` |
+| Retry hard cap | `MaxAllowedRetries` | `100000` | `WithUniqueMaxRetries`, `WithValidMaxRetries`, `ValidCall` |
 | Pattern length | `DefaultMaxPatternLength` | `4096` bytes | `Numerify`, `Lexify`, `Bothify`, `Asciify`, `Regexify`, `Parse` |
 | Regex output length | `DefaultMaxRegexOutputLength` | `16384` bytes | `Regexify` |
-| Regex quantifier | `DefaultMaxRegexQuantifier` | `1024` | `{m,n}` repetitions in `Regexify` |
+| Regex quantifier | `DefaultMaxRegexQuantifier` | `1000` | `{m,n}` repetitions in `Regexify` |
 | Template recursion | `MaxParseDepth` | `16` levels | Recursive `{{ token }}` expansion in `Parse` |
 | Lorem item count | `MaxLoremCount` | `10000` | `Words`, `Sentences`, `Paragraphs` |
 | Text character cap | `MaxTextChars` | `1000000` | `Text`, `RealText`, `RealTextBetween` |
-| HTML depth / width | `MaxHTMLDepth` / `MaxHTMLWidth` | `16` / `32` | `RandomHTML` |
+| HTML depth / width | `MaxHTMLDepth` / `MaxHTMLWidth` | `10` / `20` | `RandomHTML` |
 
 ## No network access and safe file copy
 
-- `laravel-go-faker` imports no HTTP or network client packages and never makes outbound connections. `g.Image()` always returns `faker.ErrNetworkDisabled`.
-- `g.CopyFile(sourceDir, targetDir, fullPath)` validates that source and target directories exist, skips subdirectories, and copies only regular files using a deterministic UUID filename inside `targetDir`.
+- `laravel-go-faker` imports no HTTP or network client packages and never makes outbound connections. `g.Image(targetDir)` always returns `faker.ErrNetworkDisabled`.
+- `g.File(sourceDir, targetDir, fullPath)` validates that source and target directories exist, skips subdirectories, and copies only regular files using a deterministic UUID filename inside `targetDir`.
 
 ## Synthetic-data policy
 
@@ -35,5 +35,9 @@ Public fixtures, tests, and documentation in this repository must never store pl
 
 - Shared conformance fixtures for personal-identifier formatters (IBAN, BBAN, SWIFT/BIC, phone numbers, IMEI, SSN, NINO, BSN, RRN, NIR, EIN, VAT, SIREN, SIRET, credit cards, emails, usernames, IP addresses, MAC addresses) store only the SHA-256 digest of the seeded output alongside regex and checksum assertions.
 - Tests compare digests and checksums without logging plaintext generated identifiers on failure.
-- `TestRepoContainsNoPlaintextPersonalIdentifiers` scans the repository on every CI run and fails if any plaintext checksum-valid personal-identifier-shaped value appears anywhere in the tree. It reports only file path, line, column, and detector kind, never the matched value.
+- `TestRepoContainsNoPlaintextPersonalIdentifiers` checks source, documentation and fixtures for common personal identifier formats. It reports only file path, line, column, and detector kind, never the matched value.
 - Documentation and examples never include literal checksum-valid personal identifiers; show IBAN and checksum helpers by generating and validating synthetic values at runtime.
+
+## Generation limits and file output
+
+Random element selections accept up to 1,000,000 items. The HTML generator checks a 4 MiB budget before each subtree node. Use trusted directories for file copies. A repeated seed can select an existing filename, in which case the copy returns an error.

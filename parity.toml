@@ -18,7 +18,7 @@ path = "testdata/conformance"
 
 [parity]
 level = "core"
-verified = 2026-12-15
+verified = 2026-12-30
 
 # ---------------------------------------------------------------------------
 # PRNG and Generator modifiers
@@ -318,7 +318,7 @@ id = "internet.transliterate_intl"
 upstream = "Internet::transliterate() switches to ICU Transliterator when ext-intl is loaded"
 status = "diverged"
 core = false
-reason = "Always uses Faker's built-in ASCII transliteration table (matching PHP without ext-intl) to keep output deterministic without ICU version drift."
+reason = "Defaults to Faker's built-in ASCII transliteration table (matching PHP without ext-intl) to keep output deterministic without ICU version drift."
 tests = [
   "conformance_test.go::TestConformancePersonalIdentifiers",
   "testdata/conformance/personal-identifiers.json#internet-username-de-de",
@@ -424,7 +424,8 @@ tests = [
 [[ability]]
 id = "text.markov"
 upstream = "Text::realText() / realTextBetween()"
-status = "covered"
+status = "diverged"
+reason = "The nl_NL text provider uses the nl_BE corpus because the original text has territorial copyright restrictions."
 core = true
 tests = [
   "conformance_test.go::TestConformanceLocales",

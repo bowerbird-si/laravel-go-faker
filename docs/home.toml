@@ -1,6 +1,6 @@
-tagline = "Seeded, deterministic fake-data generator matching fakerphp/faker byte for byte."
-lead = "Go port of fakerphp/faker v1.24.1 with a stdlib-only core and a Laravel for Go v0.3.0 adapter. Reproduces PHP MT19937 sequences, all core providers, seven locales (en_US, en_GB, nl_NL, nl_BE, fr_BE, fr_FR, de_DE), and factory and seeder helpers with bounded retries and no network access."
-install = "go get github.com/bowerbird-si/laravel-go-faker"
+tagline = "Seeded, deterministic fake-data generator based on fakerphp/faker."
+lead = "Go port of fakerphp/faker v1.24.1 with a stdlib-only core and a Laravel for Go v0.7.0 adapter. Reproduces PHP MT19937 sequences, core providers, seven locales (en_US, en_GB, nl_NL, nl_BE, fr_BE, fr_FR, de_DE), and factory and seeder helpers with bounded retries and no network access."
+install = "go get github.com/bowerbird-si/laravel-go-faker@v0.1.0"
 
 [[feature]]
 title = "Byte-for-byte PHP MT19937 parity"
@@ -11,19 +11,19 @@ title = "Stdlib-only core package"
 text = "The root faker package uses only the Go standard library and passes 32-bit and race-detector checks without framework dependencies."
 
 [[feature]]
-title = "All core providers"
+title = "Core providers"
 text = "Covers Base, Lorem, Person, Address, PhoneNumber, Company, Internet, DateTime, Payment, Color, File, Uuid, Barcode, Miscellaneous, Medical, Text, UserAgent, Biased, HtmlLorem, Version, and offline Image URLs."
 
 [[feature]]
 title = "Seven European and English locales"
-text = "Ships en_US, en_GB, nl_NL, nl_BE, fr_BE, fr_FR, and de_DE with locale data, Markov text corpora, and regional VAT, BSN, RRN, NIR, NINO, SSN, SIREN, and SIRET formatters."
+text = "Ships en_US, en_GB, nl_NL, nl_BE, fr_BE, fr_FR, and de_DE with locale data, Markov text (nl_NL uses the nl_BE corpus), and regional VAT, BSN, RRN, NIR, NINO, SSN, SIREN, and SIRET formatters."
 
 [[feature]]
 title = "Modifiers with bounded retries"
 text = "Provides Seed, Unique, Optional, and Valid with explicit retry caps that return ErrOverflow instead of spinning forever."
 
 [[feature]]
-title = "Laravel for Go v0.3.0 factories and seeders"
+title = "Laravel for Go v0.7.0 factories and seeders"
 text = "Subpackage laravelfaker registers Config and per-context generators, wires go.laravel.com/factory streams, and pairs with go.laravel.com/laraveltest clocks."
 
 [[example]]
@@ -55,6 +55,9 @@ if err != nil {
 maybe, ok, err := faker.OptionalCall(g.Optional(faker.WithWeight(0.5)), -1, func() (int, error) {
 	return g.RandomDigit(), nil
 })
+if err != nil {
+	return err
+}
 _, _, _ = digit, maybe, ok
 """
 

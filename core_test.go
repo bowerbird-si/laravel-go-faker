@@ -325,6 +325,10 @@ func TestFileCopyAndImageNoNetwork(t *testing.T) {
 	if !strings.HasPrefix(copied, dstDir) || !strings.HasSuffix(copied, ".txt") {
 		t.Fatalf("unexpected copied path: %q", copied)
 	}
+	g.Seed(42)
+	if _, err := g.File(srcDir, dstDir, true); !errors.Is(err, os.ErrExist) {
+		t.Fatalf("repeated copy: %v", err)
+	}
 	data, err := os.ReadFile(copied)
 	if err != nil || string(data) != "hello" {
 		t.Fatalf("copied content mismatch: %q, err=%v", string(data), err)

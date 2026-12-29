@@ -251,7 +251,7 @@ func (g *Generator) Text(maxNbChars ...int) (string, error) {
 }
 
 func (g *Generator) randomizeNbElements(nbElements int) int {
-	return int(int64(nbElements)*g.rng.IntRange(60, 140)/100) + 1
+	return int(int64(min(nbElements, MaxLoremCount))*g.rng.IntRange(60, 140)/100) + 1
 }
 
 func asciiCapitalizeFirst(s string) string {

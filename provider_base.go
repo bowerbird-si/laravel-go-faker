@@ -205,6 +205,9 @@ func RandomElements[T any](g *Generator, items []T, count int, allowDuplicates b
 	if n == 0 {
 		return nil, fmt.Errorf("%w: cannot pick from empty slice", ErrInvalidArgument)
 	}
+	if count > 1_000_000 {
+		return nil, fmt.Errorf("%w: random element count exceeds 1000000", ErrInputTooLarge)
+	}
 	out := make([]T, 0, count)
 	var seen map[int]struct{}
 	if !allowDuplicates {

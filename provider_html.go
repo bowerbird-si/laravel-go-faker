@@ -8,7 +8,7 @@ import (
 )
 
 // RandomHTML generates a synthetic HTML document tree up to maxDepth and
-// maxWidth (defaults: 4, 4 when 0). Returns [ErrInputTooLarge] if maxDepth
+// maxWidth (zero depth or width omits the subtree). Returns [ErrInputTooLarge] if maxDepth
 // exceeds [MaxHTMLDepth] or maxWidth exceeds [MaxHTMLWidth].
 //
 // PHP equivalent: Faker\Provider\HtmlLorem::randomHtml.
@@ -60,11 +60,14 @@ func (g *Generator) RandomHTML(maxDepth, maxWidth int) (string, error) {
 
 func (g *Generator) writeHTMLSubTree(b *strings.Builder, idGen *UniqueGenerator, maxDepth, maxWidth int) error {
 	maxDepth--
-	if maxDepth <= 0 {
+	if maxDepth <= 0 || maxWidth == 0 {
 		return nil
 	}
 	siblings := int(g.rng.IntRange(1, int64(maxWidth)))
 	for range siblings {
+		if b.Len() >= 4_194_304 {
+			return fmt.Errorf("%w: HTML subtree", ErrInputTooLarge)
+		}
 		if maxDepth == 1 {
 			g.writeHTMLLeaf(b)
 		} else {

@@ -74,13 +74,13 @@ func makePosts() []Post {
 		}
 	})
 
-	published := base.State(laravelfaker.State(func(p *Post, gen *faker.Generator, _ *factory.Faker) {
+	published := base.State(laravelfaker.State(func(gen *faker.Generator, _ *factory.Faker, p *Post) {
 		p.Published = true
 		p.Title = fmt.Sprintf("[%s] %s", gen.Word(), p.Title)
 	}))
 
 	ctx := factory.WithFaker(context.Background(), &factory.Faker{Seed: 42})
-	return published.MakeMany(ctx, 3)
+	return []Post{published.Make(ctx), published.Make(ctx), published.Make(ctx)}
 }
 ```
 
@@ -112,19 +112,15 @@ func TestDemoSeeder(t *testing.T) {
 
 	client := laraveltest.New(t, laravel.Options{
 		Packages: []laravel.Package{laravelfaker.New()},
-		Seeders: map[string]laravel.Seeder{
-			"demo": laravelfaker.Seeder("demo", func(ctx context.Context, gen *faker.Generator) error {
-				for range 3 {
-					titles = append(titles, gen.SentenceWith(4, false))
-				}
-				return nil
-			}),
-		},
 	})
-
 	client.TravelTo(time.Date(2025, 6, 1, 9, 0, 0, 0, time.UTC))
-	ctx := laravelfaker.SeedForTest(client.App.Context(t.Context()), 42)
-	if err := client.App.Seed(ctx, "demo"); err != nil {
+	demo := laravelfaker.Seeder("demo", func(ctx context.Context, gen *faker.Generator) error {
+		for range 3 {
+			titles = append(titles, gen.SentenceWith(4, false))
+		}
+		return nil
+	}, laravelfaker.WithSeederOptions(faker.WithSeed(42)))
+	if err := demo.Run(client.Context()); err != nil {
 		t.Fatalf("seed failed: %v", err)
 	}
 	if len(titles) != 3 {
@@ -133,7 +129,7 @@ func TestDemoSeeder(t *testing.T) {
 }
 ```
 
-**How it works and pitfalls:** `laravelfaker.NewForContext` automatically reads `date.Now()` from `go.laravel.com/date`, so `client.TravelTo` controls Faker's clock without extra wiring. `laravelfaker.SeedForTest` attaches a fixed seed for the current test context without mutating global state.
+**How it works and pitfalls:** `laravelfaker.NewForContext` automatically reads `date.Now()` from `go.laravel.com/date`, so `client.TravelTo` controls Faker's clock without extra wiring. `laravelfaker.WithSeederOptions` sets the seed for this seeder without mutating global state.
 
 ## 4. Unique and validated values with bounded retries
 

@@ -458,11 +458,15 @@ func (g *Generator) BiasedNumberBetween(min, max int64, fn func(float64) float64
 		x := g.rng.Float64()
 		y := g.rng.Float64HalfOpen()
 		if fn(x) >= y {
-			val := int64(math.Floor(x*float64(max-min+1) + float64(min)))
-			if val > max {
-				val = max
+			span := float64(uint64(max)-uint64(min)) + 1
+			val := math.Floor(x*span + float64(min))
+			if val >= float64(max) {
+				return max, nil
 			}
-			return val, nil
+			if val <= float64(min) {
+				return min, nil
+			}
+			return int64(val), nil
 		}
 	}
 	return 0, fmt.Errorf("%w: biasedNumberBetween failed to accept a value within %d retries", ErrOverflow, DefaultMaxRetries)

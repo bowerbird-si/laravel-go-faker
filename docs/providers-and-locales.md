@@ -8,7 +8,7 @@ Each `Generator` owns an independent `*faker.MT19937` instance that reproduces P
 
 - `NewMT19937(seed)` initializes the 624-word state with PHP's exact seeding recurrence (`uint32(seed)`).
 - `NextInt31()` matches PHP's zero-argument `mt_rand()` (`NextUint32() >> 1`).
-- `Range(min, max)` matches PHP's `mt_rand(min, max)` unbiased rejection scaling for both 32-bit spans (`max - min <= 0xFFFFFFFF`) and 64-bit spans (combining two 32-bit draws, low word first).
+- `IntRange(min, max)` matches PHP's `mt_rand(min, max)` unbiased rejection scaling for both 32-bit spans (`max - min <= 0xFFFFFFFF`) and 64-bit spans (combining two 32-bit draws, low word first).
 - Calling `g.Seed(seed)` resets the generator's PRNG state so subsequent calls replay the exact sequence.
 
 `Generator` instances are not safe for concurrent use from multiple goroutines without external synchronization. Create one generator per goroutine, test, or factory stream.
@@ -34,7 +34,7 @@ Pass options to `faker.New(opts...)`:
 `g.Unique(opts...)` tracks previously returned values per formatter key and retries until a new value appears or the retry budget runs out:
 
 - Default retry cap: `DefaultMaxRetries` (`10000`).
-- Override with `WithUniqueMaxRetries(n)` (bounded by `MaxAllowedRetries`, `1000000`).
+- Override with `WithUniqueMaxRetries(n)` (bounded by `MaxAllowedRetries`, `100000`).
 - Reset seen values with `WithUniqueReset()` or `u.Reset()`.
 - Use typed helpers (`u.RandomDigit()`, `u.Word()`, `u.Name()`, `u.UUID()`, `u.Format(...)`) or the generic `faker.UniqueCall(u, key, fn)`.
 - Exhausting the retry cap returns `ErrOverflow`.
@@ -58,16 +58,16 @@ Pass options to `faker.New(opts...)`:
 | Provider | Key methods |
 | --- | --- |
 | **Base** | `RandomDigit`, `RandomDigitNotNull`, `RandomDigitNotZero`, `RandomDigitNot`, `NumberBetween`, `RandomNumber`, `RandomNumberWith`, `RandomFloat`, `RandomFloatWith`, `Passthrough`, `RandomLetter`, `RandomASCII`, `RandomElement`, `RandomElements`, `RandomKey`, `ShuffleSlice`, `ShuffleString`, `Numerify`, `Lexify`, `Bothify`, `Asciify`, `Regexify`, `ToLower`, `ToUpper` |
-| **Lorem** | `Word`, `Words`, `Sentence`, `SentenceWith`, `Sentences`, `Paragraph`, `ParagraphWith`, `Paragraphs`, `Text`, `TextWith` |
+| **Lorem** | `Word`, `Words`, `Sentence`, `SentenceWith`, `Sentences`, `Paragraph`, `ParagraphWith`, `Paragraphs`, `Text` |
 | **Person** | `Name`, `FirstName`, `FirstNameMale`, `FirstNameFemale`, `LastName`, `Title`, `TitleMale`, `TitleFemale`, `Suffix` |
 | **Address** | `City`, `CityPrefix`, `CitySuffix`, `StreetName`, `StreetAddress`, `StreetSuffix`, `BuildingNumber`, `SecondaryAddress`, `Postcode`, `State`, `StateAbbr`, `Address`, `Country`, `Latitude`, `Longitude`, `LocalCoordinates` |
 | **PhoneNumber** | `PhoneNumber`, `E164PhoneNumber`, `IMEI`, `MobileNumber`, `TollFreePhoneNumber`, `TollFreeAreaCode`, `PhoneNumberWithExtension`, `AreaCode`, `ExchangeCode`, `ServiceNumber` |
 | **Company** | `Company`, `CompanySuffix`, `JobTitle`, `CatchPhrase`, `BS`, `EIN`, `VAT`, `VATFormatted`, `VATWithType`, `BTW`, `SIREN`, `SIRET` |
 | **Internet** | `Email`, `SafeEmail`, `FreeEmail`, `CompanyEmail`, `FreeEmailDomain`, `SafeEmailDomain`, `UserName`, `Password`, `DomainName`, `DomainWord`, `TLD`, `URL`, `Slug`, `SlugWith`, `IPv4`, `IPv6`, `LocalIPv4`, `MACAddress` |
 | **DateTime** | `UnixTime`, `DateTime`, `DateTimeAD`, `ISO8601`, `Date`, `Time`, `DateTimeBetween`, `DateTimeInInterval`, `DateTimeThisCentury`, `DateTimeThisDecade`, `DateTimeThisYear`, `DateTimeThisMonth`, `AMPM`, `DayOfMonth`, `DayOfWeek`, `Month`, `MonthName`, `Year`, `Century`, `Timezone` |
-| **Payment** | `CreditCardType`, `CreditCardNumber`, `CreditCardNumberFormatted`, `CreditCardExpirationDate`, `CreditCardExpirationDateString`, `CreditCardDetails`, `IBAN`, `SWIFT`, `BankAccountNumber`, `BankRoutingNumber`, `Bank` |
+| **Payment** | `CreditCardType`, `CreditCardNumber`, `WithCardFormatted`, `CreditCardExpirationDate`, `CreditCardExpirationDateString`, `CreditCardDetails`, `IBAN`, `SwiftBICNumber`, `BankAccountNumber`, `BankRoutingNumber`, `Bank` |
 | **Color** | `HexColor`, `SafeHexColor`, `RGBColorAsArray`, `RGBColor`, `RGBCSSColor`, `RGBACSSColor`, `SafeColorName`, `ColorName`, `HSLColor`, `HSLColorAsArray` |
-| **File** | `MIMEType`, `FileExtension`, `FilePath`, `CopyFile` |
+| **File** | `MimeType`, `FileExtension`, `File` |
 | **UUID & Barcode** | `UUID`, `EAN13`, `EAN8`, `ISBN10`, `ISBN13` |
 | **Miscellaneous & Medical** | `Boolean`, `MD5`, `SHA1`, `SHA256`, `LocaleCode`, `CountryCode`, `CountryISOAlpha3`, `LanguageCode`, `CurrencyCode`, `Emoji`, `BloodType`, `BloodRh`, `BloodGroup` |
 | **Text (Markov)** | `RealText`, `RealTextBetween` |
@@ -84,7 +84,7 @@ Use `faker.SupportedLocales()` to inspect the compiled locale list at runtime:
 | --- | --- |
 | `en_US` | US names, states, postcodes, `SSN`, `EIN`, `BankRoutingNumber`, English Markov corpus |
 | `en_GB` | UK names, counties, postcodes, `NINO`, `VAT` (standard, branch, government, health), `MobileNumber` |
-| `nl_NL` | Dutch names with `LastName` prefixes, provinces, postcodes, `BSN`, `VAT`, Dutch color names, Dutch Markov corpus |
+| `nl_NL` | Dutch names with `LastName` prefixes, provinces, postcodes, `IDNumber` (BSN), `VAT`, Dutch color names, Belgian Dutch Markov corpus |
 | `nl_BE` | Flemish Belgian names, provinces, postcodes, `RRN` (male/female mod-97), `VAT`/`BTW`, Dutch Belgian Markov corpus |
 | `fr_BE` | Walloon Belgian names, provinces, postcodes, `VAT`, French Belgian colors |
 | `fr_FR` | French names, `Region`, `Department`, `DepartmentName`, `DepartmentNumber`, `NIR`, `SIREN`, `SIRET`, `VAT`, French Markov corpus |

@@ -2,6 +2,7 @@ package faker
 
 import (
 	"fmt"
+	"strings"
 )
 
 // Provenance: en_GB provider data and generator rules translated from
@@ -316,7 +317,8 @@ func buildLocaleEnGB() *localeData {
 			b1 := g.rng.IntRange(100, 999)
 			b2, _ := g.RandomNumberWith(4, true)
 			digits := fmt.Sprintf("%d%d", b1, b2)
-			check := enGBMod97(digits, true)
+			// PHP formats the checksum with %d, including a single zero for 00.
+			check := strings.TrimPrefix(enGBMod97(digits, true), "0")
 			return fmt.Sprintf("GB%d %d %s", b1, b2, check)
 		}
 		switch vatType {

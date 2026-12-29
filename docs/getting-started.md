@@ -5,19 +5,19 @@ Install laravel-go-faker, run a deterministic generator with the stdlib-only roo
 ## Prerequisites
 
 - Go 1.27 or newer.
-- Optional: `go.laravel.com` v0.3.0 if you import `github.com/bowerbird-si/laravel-go-faker/laravelfaker`.
+- Optional: `go.laravel.com` v0.7.0 if you import `github.com/bowerbird-si/laravel-go-faker/laravelfaker`.
 
 ## Install
 
 ```sh
-go get github.com/bowerbird-si/laravel-go-faker
+go get github.com/bowerbird-si/laravel-go-faker@v0.1.0
 ```
 
 Importing the root package (`github.com/bowerbird-si/laravel-go-faker`) pulls only the Go standard library.
 
 ## Minimal seeded example
 
-Create a generator with `faker.New`, pass `faker.WithLocale` and `faker.WithSeed`, and call provider methods directly. The same seed produces the same sequence as `fakerphp/faker` v1.24.1 on PHP:
+Create a generator with `faker.New`, pass `faker.WithLocale` and `faker.WithSeed`, and call provider methods directly. The fixture suite checks seeded output against PHP.
 
 ```go
 package faker_test

@@ -1,6 +1,6 @@
 # laravel-go-faker
 
-Seeded, deterministic fake-data generator in Go matching fakerphp/faker v1.24.1 byte for byte, with core providers, seven locales, and Laravel for Go helpers.
+Seeded, deterministic fake-data generator in Go based on fakerphp/faker v1.24.1, with core providers, seven locales, and Laravel for Go helpers.
 
 Community package, not affiliated with Laravel.
 
